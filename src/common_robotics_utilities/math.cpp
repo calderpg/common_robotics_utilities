@@ -758,7 +758,26 @@ double ComputeStdDevStdVectorDouble(const std::vector<double>& values)
 double AverageContinuousRevolute(const std::vector<double>& angles,
                                  const std::vector<double>& weights)
 {
-  return AverageStdVectorDouble(angles, weights);
+  // Convert each of the angles into a unit vector, average the vectors, and
+  // return the angle of the resulting average vector.
+  VectorVector2d unit_vectors;
+  unit_vectors.reserve(angles.size());
+  for (const double& angle : angles)
+  {
+    const Eigen::Vector2d unit_vector(std::cos(angle), std::sin(angle));
+    unit_vectors.push_back(unit_vector);
+  }
+
+  const Eigen::Vector2d average_vector =
+      AverageEigenVector2d(unit_vectors, weights);
+
+  return std::atan2(average_vector.y(), average_vector.x());
+}
+
+Eigen::Vector2d AverageEigenVector2d(const VectorVector2d& vectors,
+                                     const std::vector<double>& weights)
+{
+  return AverageEigenVector(vectors, weights);
 }
 
 Eigen::Vector3d AverageEigenVector3d(const VectorVector3d& vectors,

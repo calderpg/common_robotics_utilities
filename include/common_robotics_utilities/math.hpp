@@ -372,6 +372,10 @@ double WeightedAngleBetweenVectors(const Eigen::VectorXd& vec1,
                                    const Eigen::VectorXd& vec2,
                                    const Eigen::VectorXd& weights);
 
+Eigen::Vector2d AverageEigenVector2d(
+    const VectorVector2d& vectors,
+    const std::vector<double>& weights=std::vector<double>());
+
 Eigen::Vector3d AverageEigenVector3d(
     const VectorVector3d& vectors,
     const std::vector<double>& weights=std::vector<double>());

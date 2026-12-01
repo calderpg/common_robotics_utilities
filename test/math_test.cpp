@@ -99,6 +99,37 @@ GTEST_TEST(MathTest, InterpolateContinuousRevolute)
     }
   }
 }
+
+GTEST_TEST(MathTest, AverageContinuousRevolute)
+{
+  const std::vector<double> starts =
+      {0.0, 1.0, M_PI_4, M_PI_2, M_PI, -1.0, -M_PI_4, -M_PI_2, -M_PI};
+  const std::vector<double> offsets =
+      {-1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0};
+
+  const auto apply_start_to_offsets =
+      [](const double start_angle, const std::vector<double>& angle_offsets)
+  {
+    std::vector<double> angles;
+    angles.reserve(angle_offsets.size());
+    for (const double& angle_offset : angle_offsets)
+    {
+      const double angle =
+          math::EnforceContinuousRevoluteBounds(start_angle + angle_offset);
+      angles.push_back(angle);
+    }
+    return angles;
+  };
+
+  for (const double& start : starts)
+  {
+    const auto angles = apply_start_to_offsets(start, offsets);
+    const double average_angle = math::AverageContinuousRevolute(angles);
+    const double difference =
+        math::ContinuousRevoluteDistance(average_angle, start);
+    EXPECT_NEAR(difference, 0.0, 1e-9);
+  }
+}
 }  // namespace
 }  // namespace common_robotics_utilities
 

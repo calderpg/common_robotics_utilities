@@ -372,6 +372,10 @@ double WeightedAngleBetweenVectors(const Eigen::VectorXd& vec1,
                                    const Eigen::VectorXd& vec2,
                                    const Eigen::VectorXd& weights);
 
+Eigen::Vector2d AverageEigenVector2d(
+    const VectorVector2d& vectors,
+    const std::vector<double>& weights=std::vector<double>());
+
 Eigen::Vector3d AverageEigenVector3d(
     const VectorVector3d& vectors,
     const std::vector<double>& weights=std::vector<double>());
@@ -392,8 +396,6 @@ Eigen::Isometry3d AverageEigenIsometry3d(
     const VectorIsometry3d& transforms,
     const std::vector<double>& weights=std::vector<double>());
 
-// This function does not actually deal with the continuous revolute
-// space correctly, it just assumes a normal real Euclidean space
 double AverageContinuousRevolute(
     const std::vector<double>& angles,
     const std::vector<double>& weights=std::vector<double>());

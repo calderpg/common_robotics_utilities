@@ -396,8 +396,6 @@ Eigen::Isometry3d AverageEigenIsometry3d(
     const VectorIsometry3d& transforms,
     const std::vector<double>& weights=std::vector<double>());
 
-// This function does not actually deal with the continuous revolute
-// space correctly, it just assumes a normal real Euclidean space
 double AverageContinuousRevolute(
     const std::vector<double>& angles,
     const std::vector<double>& weights=std::vector<double>());

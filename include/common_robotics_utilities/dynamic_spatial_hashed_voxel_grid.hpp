@@ -729,8 +729,7 @@ public:
       const ChunkBase& base, const int64_t num_elements, const T& value)
       : base_(base)
   {
-    data_.clear();
-    data_.resize(
+    data_.assign(
         static_cast<typename BackingStore::size_type>(num_elements), value);
   }
 

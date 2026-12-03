@@ -729,17 +729,13 @@ public:
       const ChunkBase& base, const int64_t num_elements, const T& value)
       : base_(base)
   {
-    data_.clear();
-    data_.resize(
+    data_.assign(
         static_cast<typename BackingStore::size_type>(num_elements), value);
   }
 
   void SetContents(const T& value)
   {
-    for (auto& voxel_value : data_)
-    {
-      voxel_value = value;
-    }
+    data_.assign(data_.size(), value);
   }
 
   const ChunkBase& Base() const { return base_; }

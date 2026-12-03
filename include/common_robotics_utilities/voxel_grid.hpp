@@ -552,9 +552,8 @@ private:
 
   void SetContents(const T& value)
   {
-    data_.clear();
-    data_.resize(static_cast<typename BackingStore::size_type>(
-        NumTotalVoxels()), value);
+    data_.assign(
+        static_cast<typename BackingStore::size_type>(NumTotalVoxels()), value);
   }
 
   uint64_t BaseSerializeSelf(

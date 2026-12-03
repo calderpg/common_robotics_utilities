@@ -735,10 +735,7 @@ public:
 
   void SetContents(const T& value)
   {
-    for (auto& voxel_value : data_)
-    {
-      voxel_value = value;
-    }
+    data_.assign(data_.size(), value);
   }
 
   const ChunkBase& Base() const { return base_; }
